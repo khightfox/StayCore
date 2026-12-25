@@ -2575,7 +2575,7 @@ pub fn BackupView() -> Element {
                             onclick: move |_| {
                                 let cur = dest_dir.read().clone();
                                 let init = if cur.trim().is_empty() { None } else { Some(cur.as_str()) };
-                                if let Some(chosen) = crate::ui::pick_folder_path(init, "Select STAYCORE Backup Destination Folder") {
+                                if let Some(chosen) = crate::ui::pick_folder_path(init, "Select StayCore Backup Destination Folder") {
                                     dest_dir.set(chosen);
                                 }
                             },
@@ -3208,7 +3208,7 @@ pub fn SettingsView() -> Element {
                     div { style: "font-size:11px; font-weight:800; color:#1a56db; text-transform:uppercase; letter-spacing:0.04em;", "Identity & Currency" }
                     div { class: "pms-form-grid", style: "grid-template-columns:minmax(0, 0.85fr) minmax(0, 1.8fr) minmax(0, 0.95fr) minmax(0, 1.25fr);",
                         div { class: "pms-field", label { "Short Code *" } input { class: "pms-input mono", value: "{p_code}", oninput: move |e| p_code.set(e.value()), placeholder: "KL1", required: true } }
-                        div { class: "pms-field", label { "Property / Hotel Name *" } input { class: "pms-input", value: "{p_name}", oninput: move |e| p_name.set(e.value()), placeholder: "STAYCORE Hotel Kuala Lumpur", required: true } }
+                        div { class: "pms-field", label { "Property / Hotel Name *" } input { class: "pms-input", value: "{p_name}", oninput: move |e| p_name.set(e.value()), placeholder: "StayCore Hotel Kuala Lumpur", required: true } }
                         div { class: "pms-field", label { "Type" }
                             select { class: "pms-select", value: "{p_type_val}", onchange: move |e| p_type.set(e.value()),
                                 option { value: "hotel", "Hotel" }

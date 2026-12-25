@@ -1,10 +1,10 @@
-; STAYCORE v1.0.0 — Inno Setup 6 Windows Installer Script (MIT Open Source)
-; Clean install layout: only STAYCORE.exe + docs\ subfolder (no loose .md/.ico clutter).
+; StayCore v1.0.0 — Inno Setup 6 Windows Installer Script (MIT Open Source)
+; Clean install layout: only StayCore.exe + docs\ subfolder (no loose .md/.ico clutter).
 
-#define MyAppName "STAYCORE"
+#define MyAppName "StayCore"
 #define MyAppVersion "1.0.0"
-#define MyAppPublisher "STAYCORE Contributors"
-#define MyAppExeName "STAYCORE.exe"
+#define MyAppPublisher "StayCore Contributors"
+#define MyAppExeName "StayCore.exe"
 #define MyAppDescription "Offline Hospitality Management System (Open Source)"
 
 [Setup]
@@ -24,7 +24,7 @@ ArchitecturesInstallIn64BitMode=x64compatible
 LicenseFile=..\LICENSE
 InfoBeforeFile=README_OPENSOURCE.txt
 OutputDir=..\dist-installer
-OutputBaseFilename=STAYCORE-Setup-v{#MyAppVersion}
+OutputBaseFilename=StayCore-Setup-v{#MyAppVersion}
 SetupIconFile=..\assets\Icon.ico
 UninstallDisplayIcon={app}\{#MyAppExeName}
 UninstallDisplayName={#MyAppName} v{#MyAppVersion}

@@ -1,6 +1,6 @@
 # Changelog
 
-Semua perubahan ketara pada projek STAYCORE akan direkodkan dalam fail ini.
+Semua perubahan ketara pada projek StayCore akan direkodkan dalam fail ini.
 
 ## [Unreleased] — V1.0 Development
 

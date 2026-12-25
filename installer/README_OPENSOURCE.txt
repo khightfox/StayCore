@@ -1,10 +1,10 @@
 ====================================================================
-STAYCORE v1.0.0 - Open-Source Offline Hospitality Management System
+StayCore v1.0.0 - Open-Source Offline Hospitality Management System
 ====================================================================
 
 Free, Private, and 100% Offline-First Hotel & Homestay PMS
 License: MIT License (Open Source)
-Copyright (c) 2026 STAYCORE Contributors
+Copyright (c) 2026 StayCore Contributors
 
 KEY FEATURES
 ------------
@@ -22,20 +22,20 @@ KEY FEATURES
 
 SUPPORT & DONATIONS (VOLUNTARY)
 -------------------------------
-STAYCORE is free and open source, built with a lot of hard work and
+StayCore is free and open source, built with a lot of hard work and
 dedication. Every feature is unlocked with no monthly fees.
 
-If STAYCORE helps your hotel or homestay, voluntary donations are
+If StayCore helps your hotel or homestay, voluntary donations are
 warmly appreciated to support ongoing updates and improvements!
 
 - Malaysia (DuitNow QR / Touch 'n Go eWallet):
   Recipient: IDWON BIN SIBIN (please verify name before transferring)
-  QR image:  docs\donate_duitnow_qr.jpg (also in Help -> About STAYCORE)
+  QR image:  docs\donate_duitnow_qr.jpg (also in Help -> About StayCore)
 - International (GitHub Sponsors):
-  Repository: https://github.com/khightfox/STAYCORE
+  Repository: https://github.com/khightfox/StayCore
   Sponsors:   https://github.com/sponsors/khightfox (see docs\DONATE.md)
 - Manual Software Updates:
-  Open Help -> About STAYCORE -> Check for Updates (only connects when clicked).
+  Open Help -> About StayCore -> Check for Updates (only connects when clicked).
 
 IMPORTANT NOTES
 ---------------
@@ -45,7 +45,7 @@ IMPORTANT NOTES
 2. Backup Password Policy: Your backup password is required every time
    you create or verify a backup and is NEVER stored anywhere. If you
    forget it, encrypted backups cannot be recovered.
-3. Uninstalling or upgrading STAYCORE does NOT delete your local data
+3. Uninstalling or upgrading StayCore does NOT delete your local data
    (%LOCALAPPDATA%\STAYCORE\ or My Documents\StayCore\Backup\).
 4. Always run on a trusted, updated computer (Windows 11 recommended)
    with full-disk encryption (e.g. BitLocker) enabled.

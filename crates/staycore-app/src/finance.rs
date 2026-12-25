@@ -1778,7 +1778,7 @@ impl StayCoreApp {
         };
         let html = render_printable_html(
             paper,
-            "STAYCORE Daily Operational Report",
+            "StayCore Daily Operational Report",
             &prop_label,
             &dash.business_date,
             &dash.currency_code,
@@ -1786,7 +1786,7 @@ impl StayCoreApp {
             "Occupancy excludes Out-of-Service rooms. Revenue vs Expenses is an operational summary, not full double-entry net profit.",
             &["Metric", "Value"],
             &rows,
-            "Generated offline by STAYCORE Print & Report Center",
+            "Generated offline by StayCore Print & Report Center",
         );
         Ok(PrintPreviewDto {
             title: format!("Daily Report {}", dash.business_date),
@@ -1835,14 +1835,14 @@ impl StayCoreApp {
             let p = self
                 .paths
                 .documents_reports_dir
-                .join(format!("STAYCORE_DAILY_{ts}.xlsx"));
+                .join(format!("StayCore_DAILY_{ts}.xlsx"));
             write_xlsx_report(&p, "Daily Report", &["Metric", "Value"], &rows)?;
             p
         } else {
             let p = self
                 .paths
                 .documents_reports_dir
-                .join(format!("STAYCORE_DAILY_{ts}.csv"));
+                .join(format!("StayCore_DAILY_{ts}.csv"));
             write_csv_report(&p, &["Metric", "Value"], &rows)?;
             p
         };
@@ -2767,7 +2767,7 @@ impl StayCoreApp {
                 let p = self
                     .paths
                     .documents_reports_dir
-                    .join(format!("STAYCORE_{tag}_{ts}.xlsx"));
+                    .join(format!("StayCore_{tag}_{ts}.xlsx"));
                 let sheet_name: String = data.title.chars().take(28).collect();
                 write_xlsx_report(&p, &sheet_name, &header_refs, &data.rows)?;
                 p
@@ -2783,7 +2783,7 @@ impl StayCoreApp {
                 let pdf_dest = self
                     .paths
                     .documents_reports_dir
-                    .join(format!("STAYCORE_{tag}_{ts}_{suffix}.pdf"));
+                    .join(format!("StayCore_{tag}_{ts}_{suffix}.pdf"));
                 let tmp_id = new_id();
                 let tmp_html = std::env::temp_dir().join(format!("staycore_rpt_{tmp_id}.html"));
                 let tmp_profile = std::env::temp_dir().join(format!("staycore_rpt_prof_{tmp_id}"));
@@ -2798,7 +2798,7 @@ impl StayCoreApp {
                 let p = self
                     .paths
                     .documents_reports_dir
-                    .join(format!("STAYCORE_{tag}_{ts}.csv"));
+                    .join(format!("StayCore_{tag}_{ts}.csv"));
                 write_csv_report(&p, &header_refs, &data.rows)?;
                 p
             }

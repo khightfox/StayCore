@@ -2,9 +2,9 @@
 
 ## Versi yang Disokong
 
-STAYCORE kini berada dalam fasa pembangunan awal **V1.0 (Pre-release)**. Keluaran stabil pertama akan disokong pada **Windows 10** dan **Windows 11**.
+StayCore kini berada dalam fasa pembangunan awal **V1.0 (Pre-release)**. Keluaran stabil pertama akan disokong pada **Windows 10** dan **Windows 11**.
 
-> **Nota Windows 10:** Sokongan umum Microsoft bagi Windows 10 telah tamat pada **14 Oktober 2025**. Jalankan STAYCORE pada sistem operasi yang masih menerima kemas kini keselamatan untuk perlindungan optimum.
+> **Nota Windows 10:** Sokongan umum Microsoft bagi Windows 10 telah tamat pada **14 Oktober 2025**. Jalankan StayCore pada sistem operasi yang masih menerima kemas kini keselamatan untuk perlindungan optimum.
 
 ## Melaporkan Kerentanan Keselamatan
 
@@ -12,7 +12,7 @@ Jika anda menemui kerentanan keselamatan (contoh: bypass RBAC, SQL injection, pa
 
 - **Jangan** dedahkan isu keselamatan kritikal dalam *public issue* sebelum pembaikan tersedia.
 - Gunakan mekanisme *Private Vulnerability Reporting* GitHub (apabila repositori awam dibuka) atau hubungi penyelenggara projek secara terus.
-- Sertakan langkah pembiakan (*reproduction steps*), kesan risiko, dan versi STAYCORE yang diuji.
+- Sertakan langkah pembiakan (*reproduction steps*), kesan risiko, dan versi StayCore yang diuji.
 
 ## Rujukan
 

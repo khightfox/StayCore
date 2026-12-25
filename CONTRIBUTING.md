@@ -1,6 +1,6 @@
-# Contributing to STAYCORE
+# Contributing to StayCore
 
-Terima kasih kerana berminat menyumbang kepada **STAYCORE**.
+Terima kasih kerana berminat menyumbang kepada **StayCore**.
 
 ## Prinsip Teras (Wajib Dipatuhi)
 

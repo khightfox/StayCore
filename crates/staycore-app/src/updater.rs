@@ -1,4 +1,4 @@
-//! Optional, user-initiated GitHub release updater for STAYCORE.
+//! Optional, user-initiated GitHub release updater for StayCore.
 //!
 //! Never runs automatically and never contacts the network unless the user
 //! explicitly clicks "Check for Updates" or "Download & Install Update".
@@ -225,7 +225,7 @@ pub fn check_github_update(repo_input: &str) -> Result<UpdateInfoDto, String> {
             .name
             .map(|s| s.trim().to_owned())
             .filter(|s| !s.is_empty())
-            .unwrap_or_else(|| format!("STAYCORE v{latest_version}"));
+            .unwrap_or_else(|| format!("StayCore v{latest_version}"));
 
         let update_available = is_newer_version(APP_DISPLAY_VERSION, &latest_version);
 
@@ -253,7 +253,7 @@ $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 $headers = @{
-    'User-Agent' = 'STAYCORE-Updater'
+    'User-Agent' = 'StayCore-Updater'
     'Accept' = 'application/vnd.github+json'
 }
 $r = Invoke-RestMethod -Uri $env:STAYCORE_UPDATE_ENDPOINT -Headers $headers -TimeoutSec 15 -UseBasicParsing
@@ -382,7 +382,7 @@ fn download_file_windows(url: &str, dest: &Path) -> Result<(), String> {
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-Invoke-WebRequest -Uri $env:STAYCORE_UPDATE_URL -OutFile $env:STAYCORE_UPDATE_DEST -TimeoutSec 180 -UseBasicParsing -Headers @{ 'User-Agent' = 'STAYCORE-Updater' }
+Invoke-WebRequest -Uri $env:STAYCORE_UPDATE_URL -OutFile $env:STAYCORE_UPDATE_DEST -TimeoutSec 180 -UseBasicParsing -Headers @{ 'User-Agent' = 'StayCore-Updater' }
 "#;
     let out = Command::new("powershell")
         .args(["-NoProfile", "-NonInteractive", "-Command", script])
@@ -415,7 +415,7 @@ pub fn launch_downloaded_installer(path: &str) -> Result<(), String> {
     let canon_file = fs::canonicalize(PathBuf::from(path.trim()))
         .map_err(|_| "Downloaded installer could not be found.".to_owned())?;
     if !canon_file.starts_with(&canon_dir) {
-        return Err("Refused to launch installer outside the STAYCORE update folder.".to_owned());
+        return Err("Refused to launch installer outside the StayCore update folder.".to_owned());
     }
     let is_exe = canon_file
         .extension()
@@ -464,15 +464,15 @@ mod tests {
     #[test]
     fn validates_github_urls_strictly() {
         assert!(is_safe_github_download_url(
-            "https://github.com/user/STAYCORE/releases/download/v1.1.0/STAYCORE-Setup-v1.1.0.exe"
+            "https://github.com/user/StayCore/releases/download/v1.1.0/StayCore-Setup-v1.1.0.exe"
         ));
         assert!(!is_safe_github_download_url(
-            "https://evil.example/STAYCORE/releases/download/v1.1.0/setup.exe"
+            "https://evil.example/StayCore/releases/download/v1.1.0/setup.exe"
         ));
         assert!(!is_safe_github_download_url(
-            "http://github.com/user/STAYCORE/releases/download/v1.1.0/setup.exe"
+            "http://github.com/user/StayCore/releases/download/v1.1.0/setup.exe"
         ));
-        assert!(is_safe_github_page_url("https://github.com/user/STAYCORE/releases"));
+        assert!(is_safe_github_page_url("https://github.com/user/StayCore/releases"));
         assert!(!is_safe_github_page_url("javascript:alert(1)"));
     }
 
@@ -481,10 +481,10 @@ mod tests {
         let h1 = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
         let h2 = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb";
         let notes = format!(
-            "SHA-256: {h1}  other.zip\nSTAYCORE-Setup-v1.1.0.exe  {h2}\n"
+            "SHA-256: {h1}  other.zip\nStayCore-Setup-v1.1.0.exe  {h2}\n"
         );
         assert_eq!(
-            extract_sha256_for_asset(&notes, Some("STAYCORE-Setup-v1.1.0.exe")).as_deref(),
+            extract_sha256_for_asset(&notes, Some("StayCore-Setup-v1.1.0.exe")).as_deref(),
             Some(h2)
         );
         assert_eq!(

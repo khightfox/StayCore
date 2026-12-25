@@ -43,11 +43,11 @@ pub fn InitialSetupView() -> Element {
                 div { class: "pms-brand-card", style: "margin:0;",
                     img {
                         src: "{crate::APP_ICON_DATA_URL}",
-                        alt: "STAYCORE",
+                        alt: "StayCore",
                         style: "width:38px; height:38px; border-radius:8px; object-fit:contain; flex-shrink:0;"
                     }
                     div {
-                        div { class: "pms-brand-title", "STAYCORE Initial Setup" }
+                        div { class: "pms-brand-title", "StayCore Initial Setup" }
                         div { class: "pms-brand-sub", "Hotel Management System (Offline · No Email)" }
                     }
                 }
@@ -122,7 +122,7 @@ pub fn RecoveryCodesView(codes: Vec<String>) -> Element {
                 button {
                     class: "pms-btn pms-btn-primary pms-btn-lg",
                     onclick: move |_| ctx.recovery_codes.set(None),
-                    "I Have Saved These Codes — Enter STAYCORE"
+                    "I Have Saved These Codes — Enter StayCore"
                 }
             }
         }
@@ -212,11 +212,11 @@ pub fn LoginView() -> Element {
                     div { class: "pms-brand-card", style: "margin:0;",
                         img {
                             src: "{crate::APP_ICON_DATA_URL}",
-                            alt: "STAYCORE",
+                            alt: "StayCore",
                             style: "width:38px; height:38px; border-radius:8px; object-fit:contain; flex-shrink:0;"
                         }
                         div {
-                            div { class: "pms-brand-title", "STAYCORE v1.0.0" }
+                            div { class: "pms-brand-title", "StayCore v1.0.0" }
                             div { class: "pms-brand-sub", "Hospitality Management System (Offline)" }
                         }
                     }

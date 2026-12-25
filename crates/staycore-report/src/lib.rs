@@ -1,4 +1,4 @@
-//! STAYCORE Print & Report Center engine.
+//! StayCore Print & Report Center engine.
 //!
 //! Generates:
 //! - Formula-injection-safe CSV exports (RFC 4180)
@@ -23,7 +23,7 @@ pub enum ReportError {
     Xlsx(#[from] rust_xlsxwriter::XlsxError),
 }
 
-/// Supported print paper sizes for STAYCORE Print & Report Center.
+/// Supported print paper sizes for StayCore Print & Report Center.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum PaperSize {
@@ -438,7 +438,7 @@ pub fn render_invoice_html(paper: PaperSize, data: &InvoicePrintData) -> String 
              <div class=\"hr\"></div>\
              <div class=\"ctr\" style=\"font-size:10px;margin-top:6px;\">Thank you for staying with us!</div>\
              {thermal_terms}\
-             <div class=\"ctr\" style=\"font-size:9px;color:#555;\">STAYCORE Offline PMS</div>\
+             <div class=\"ctr\" style=\"font-size:9px;color:#555;\">StayCore Offline PMS</div>\
              </div></body></html>",
             title = escape_html(&format!("Invoice {}", data.invoice_no)),
             page = paper.css_page_size(),
@@ -808,7 +808,7 @@ pub fn render_invoice_html(paper: PaperSize, data: &InvoicePrintData) -> String 
            <div class=\"sig-line\">Authorized Front Desk / Management</div>\
          </div>\
          <div class=\"foot\">\
-           <span>Official billing statement generated offline by STAYCORE PMS.</span>\
+           <span>Official billing statement generated offline by StayCore PMS.</span>\
            <span class=\"mono\">Printed: {gen}</span>\
          </div>\
          </div></div></body></html>",
@@ -1156,7 +1156,7 @@ pub fn render_receipt_html(paper: PaperSize, data: &ReceiptPrintData) -> String 
              {bal_row}\
              <div class=\"hr\"></div>\
              <div class=\"ctr\" style=\"font-size:10px;margin-top:6px;\">Thank you for your payment!</div>\
-             <div class=\"ctr\" style=\"font-size:9px;color:#555;\">STAYCORE Offline PMS</div>\
+             <div class=\"ctr\" style=\"font-size:9px;color:#555;\">StayCore Offline PMS</div>\
              </div></body></html>",
             title = escape_html(&format!("Receipt {}", data.receipt_no)),
             page = paper.css_page_size(),
@@ -1342,7 +1342,7 @@ pub fn render_receipt_html(paper: PaperSize, data: &ReceiptPrintData) -> String 
            <div class=\"sig-line\">Received By (Authorized Staff)</div>\
          </div>\
          <div class=\"foot\">\
-           <span>Official payment receipt generated offline by STAYCORE PMS.</span>\
+           <span>Official payment receipt generated offline by StayCore PMS.</span>\
            <span class=\"mono\">Printed: {gen}</span>\
          </div>\
          </div></div></body></html>",
@@ -1510,7 +1510,7 @@ pub fn render_report_html(
          <table><thead><tr>{thead}</tr></thead><tbody>{tbody}</tbody></table>\
          <div class=\"note\">{note}</div>\
          <div class=\"foot\">\
-           <span>STAYCORE Offline PMS · Report &amp; Document Center ({row_count} record(s))</span>\
+           <span>StayCore Offline PMS · Report &amp; Document Center ({row_count} record(s))</span>\
            <span class=\"mono\">Generated: {gen}</span>\
          </div>\
          </div></div></body></html>",
@@ -1534,7 +1534,7 @@ pub fn render_report_html(
     )
 }
 
-/// Renders an XSS-safe printable HTML document for STAYCORE Print & Report Center.
+/// Renders an XSS-safe printable HTML document for StayCore Print & Report Center.
 #[must_use]
 #[allow(clippy::too_many_arguments)]
 pub fn render_printable_html(

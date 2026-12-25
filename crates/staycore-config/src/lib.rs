@@ -9,7 +9,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 /// Baseline application metadata.
-pub const APP_NAME: &str = "STAYCORE";
+pub const APP_NAME: &str = "StayCore";
 
 /// Baseline application version (Cargo workspace package version).
 pub const APP_VERSION: &str = env!("CARGO_PKG_VERSION");
@@ -18,7 +18,7 @@ pub const APP_VERSION: &str = env!("CARGO_PKG_VERSION");
 pub const APP_DISPLAY_VERSION: &str = "1.0.0";
 
 /// Default GitHub repository (`owner/repo`) used for optional manual update checks.
-pub const DEFAULT_GITHUB_REPO: &str = "khightfox/STAYCORE";
+pub const DEFAULT_GITHUB_REPO: &str = "khightfox/StayCore";
 
 /// Baseline default UI language (`en` per Master Prompt Section 16).
 pub const DEFAULT_LANGUAGE: &str = "en";
@@ -331,7 +331,7 @@ pub fn validate_github_repo(input: &str) -> Result<String, &'static str> {
     let trimmed = trimmed.strip_suffix(".git").unwrap_or(trimmed);
     let mut parts = trimmed.split('/');
     let (Some(owner), Some(repo), None) = (parts.next(), parts.next(), parts.next()) else {
-        return Err("Enter repository as owner/repo (example: username/STAYCORE).");
+        return Err("Enter repository as owner/repo (example: khightfox/StayCore).");
     };
     let is_safe = |s: &str| -> bool {
         !s.is_empty()
@@ -353,7 +353,7 @@ mod tests {
 
     #[test]
     fn baseline_constants_match_spec() {
-        assert_eq!(APP_NAME, "STAYCORE");
+        assert_eq!(APP_NAME, "StayCore");
         assert_eq!(DEFAULT_LANGUAGE, "en");
         assert_eq!(DEFAULT_CURRENCY_CODE, "MYR");
     }

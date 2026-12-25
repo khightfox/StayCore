@@ -1,4 +1,4 @@
-//! STAYCORE v1.0.0 — Pure-Rust Offline Desktop PMS (Dioxus 0.7).
+//! StayCore v1.0.0 — Pure-Rust Offline Desktop PMS (Dioxus 0.7).
 //! Faithfully implements the classic Windows Desktop PMS layout from the 4 reference screenshots:
 //! Menu Bar -> Icon Ribbon -> Blue-Branded Tree Sidebar -> Document Tabs -> Status Bar.
 
@@ -35,7 +35,7 @@ use views_auth::{InitialSetupView, LoginView, RecoveryCodesView};
 
 const DESKTOP_PMS_CSS: &str = include_str!("../assets/desktop_pms.css");
 const APP_ICON_PNG: &[u8] = include_bytes!("../assets/icon_128.png");
-/// Embedded base64 PNG data URL for the official STAYCORE app icon.
+/// Embedded base64 PNG data URL for the official StayCore app icon.
 pub const APP_ICON_DATA_URL: &str =
     concat!("data:image/png;base64,", include_str!("../assets/icon_128.b64"));
 const DONATE_QR_DATA_URL: &str =
@@ -119,7 +119,7 @@ fn main() {
         .with_navigation_handler(is_allowed_internal_url)
         .with_window(
             WindowBuilder::new()
-                .with_title("STAYCORE v1.0.0 — Hotel Management System (Offline)")
+                .with_title("StayCore v1.0.0 — Hotel Management System (Offline)")
                 .with_window_icon(window_icon)
                 .with_inner_size(LogicalSize::new(1380.0, 860.0))
                 .with_min_inner_size(LogicalSize::new(1080.0, 680.0))
@@ -438,7 +438,7 @@ fn Shell() -> Element {
                     }
                     if cur_menu == Some("help") {
                         div { class: "pms-menu-dropdown", onclick: move |e| e.stop_propagation(),
-                            button { class: "pms-menu-item", onclick: move |_| { show_about.set(true); open_menu.set(None); }, "About STAYCORE" }
+                            button { class: "pms-menu-item", onclick: move |_| { show_about.set(true); open_menu.set(None); }, "About StayCore" }
                         }
                     }
                 }
@@ -502,15 +502,15 @@ fn Shell() -> Element {
             // 3. Body: Left Tree Sidebar + Right Tabbed Workspace
             div { class: "pms-body",
                 aside { class: "pms-sidebar no-print",
-                    // Blue branded STAYCORE header card
+                    // Blue branded StayCore header card
                     div { class: "pms-brand-card",
                         img {
                             src: "{APP_ICON_DATA_URL}",
-                            alt: "STAYCORE",
+                            alt: "StayCore",
                             style: "width:36px; height:36px; border-radius:7px; object-fit:contain; flex-shrink:0; box-shadow:0 2px 6px rgba(0,0,0,0.18);"
                         }
                         div {
-                            div { class: "pms-brand-title", "STAYCORE" }
+                            div { class: "pms-brand-title", "StayCore" }
                             div { class: "pms-brand-sub", "Hospitality Management System" }
                         }
                     }
@@ -773,11 +773,11 @@ fn AboutStayCoreModal(on_close: EventHandler<()>) -> Element {
         div { class: "pms-dialog-backdrop",
             div { class: "pms-dialog", style: "max-width:540px; max-height:92vh; overflow-y:auto; gap:10px;",
                 div { class: "pms-card-head",
-                    h3 { class: "pms-card-title", "About STAYCORE" }
+                    h3 { class: "pms-card-title", "About StayCore" }
                     button { class: "pms-btn", onclick: move |_| on_close.call(()), "Close" }
                 }
                 p { style: "margin:0;",
-                    strong { "STAYCORE v{staycore_app::APP_DISPLAY_VERSION}" }
+                    strong { "StayCore v{staycore_app::APP_DISPLAY_VERSION}" }
                     " — Offline Hospitality Management System."
                 }
                 p { style: "margin:0; font-size:12px; color:#475569;",
@@ -802,7 +802,7 @@ fn AboutStayCoreModal(on_close: EventHandler<()>) -> Element {
                                 let repo = saved_repo.read().trim().to_owned();
                                 if repo.is_empty() {
                                     show_repo_editor.set(true);
-                                    status_msg.set(Some(("warn", "Please enter the GitHub repository (example: khightfox/STAYCORE) and click Save first.".to_owned())));
+                                    status_msg.set(Some(("warn", "Please enter the GitHub repository (example: khightfox/StayCore) and click Save first.".to_owned())));
                                     return;
                                 }
                                 checking.set(true);
@@ -863,7 +863,7 @@ fn AboutStayCoreModal(on_close: EventHandler<()>) -> Element {
                             input {
                                 class: "pms-input",
                                 style: "flex:1; min-width:200px; font-size:12px;",
-                                placeholder: "khightfox/STAYCORE",
+                                placeholder: "khightfox/StayCore",
                                 value: "{repo_input}",
                                 oninput: move |e| repo_input.set(e.value()),
                             }
@@ -891,7 +891,7 @@ fn AboutStayCoreModal(on_close: EventHandler<()>) -> Element {
                             }
                         }
                         span { style: "font-size:10.5px; color:#64748b;",
-                            "Enter the official GitHub project name as owner/repo (for example: khightfox/STAYCORE)."
+                            "Enter the official GitHub project name as owner/repo (for example: khightfox/StayCore)."
                         }
                     }
 
@@ -1031,7 +1031,7 @@ fn AboutStayCoreModal(on_close: EventHandler<()>) -> Element {
 
                 div { class: "pms-alert c-blue", style: "flex-direction:column; align-items:center; gap:7px; text-align:center; padding:10px 12px;",
                     strong { style: "font-size:12.5px;", "Free & Open Source (MIT License) — Support Development" }
-                    span { style: "font-size:11.5px; color:#1e3a8a;", "If STAYCORE helps your business, voluntary donations help keep updates and fixes going!" }
+                    span { style: "font-size:11.5px; color:#1e3a8a;", "If StayCore helps your business, voluntary donations help keep updates and fixes going!" }
                     img {
                         src: "{DONATE_QR_DATA_URL}",
                         alt: "DuitNow QR — IDWON BIN SIBIN",

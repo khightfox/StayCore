@@ -1,4 +1,4 @@
-# STAYCORE
+# StayCore
 
 **Open-Source Offline Hospitality Management System (PMS)**  
 *Powerful Hotel & Homestay Management. Free, Private, and Offline-First.*
@@ -7,7 +7,7 @@
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D4.svg)
 ![Mode](https://img.shields.io/badge/mode-100%25%20Offline-16a34a.svg)
 
-**STAYCORE** is a free, open-source, standalone Windows desktop Property Management System built for **hotels, resorts, homestays, guesthouses, and motels**. Everything runs **100% locally** on your computer — **no cloud subscription, no mandatory email account, no telemetry, and no arbitrary room/user limits.**
+**StayCore** is a free, open-source, standalone Windows desktop Property Management System built for **hotels, resorts, homestays, guesthouses, and motels**. Everything runs **100% locally** on your computer — **no cloud subscription, no mandatory email account, no telemetry, and no arbitrary room/user limits.**
 
 ---
 
@@ -30,12 +30,12 @@
 
 ## Installation (Windows)
 
-1. Download and run **`STAYCORE-Setup-v1.0.0.exe`**.
+1. Download and run **`StayCore-Setup-v1.0.0.exe`**.
 2. Follow the setup wizard (choose install folder and optional Desktop shortcut).
-3. Launch **STAYCORE** from your Start Menu or Desktop icon.
+3. Launch **StayCore** from your Start Menu or Desktop icon.
 4. On first launch, create your local administrator account and **save the 6 one-time recovery codes offline**.
 
-> **Data Safety Note:** Your hotel database, logos, exported PDFs, and backups are stored separately from the application files so **updating or uninstalling STAYCORE does not delete your data**.
+> **Data Safety Note:** Your hotel database, logos, exported PDFs, and backups are stored separately from the application files so **updating or uninstalling StayCore does not delete your data**.
 > - App Data: `%LOCALAPPDATA%\STAYCORE\`
 > - Default Manual Backups: `My Documents\StayCore\Backup\`
 
@@ -73,14 +73,14 @@ target\release\staycore-ui.exe
 ```
 Installer output:
 ```text
-dist-installer\STAYCORE-Setup-v1.0.0.exe
+dist-installer\StayCore-Setup-v1.0.0.exe
 ```
 
 ---
 
 ## Honest Limitations & Security Notes
 
-- **Windows 10 End of Support:** Standard Windows 10 support ended on October 14, 2025. STAYCORE still runs on Windows 10/11, but running a currently supported OS with full-disk encryption (e.g. BitLocker) is strongly recommended.
+- **Windows 10 End of Support:** Standard Windows 10 support ended on October 14, 2025. StayCore still runs on Windows 10/11, but running a currently supported OS with full-disk encryption (e.g. BitLocker) is strongly recommended.
 - **Offline Standalone Only:** Designed for single-computer local use. Do not place active database files inside OneDrive/Google Drive/network shares.
 - **Forgotten Backup Password:** Under **Option B**, there is no backdoor or recovery for encrypted backup passwords. Store your backup password safely offline.
 - **Manual Payment Recording:** Card, bank transfer, and e-wallet entries are manual bookkeeping records; there is no online payment gateway integration.
@@ -89,25 +89,25 @@ dist-installer\STAYCORE-Setup-v1.0.0.exe
 
 ## Support & Donations ❤️
 
-STAYCORE is **free and open source**, built with a lot of time and hard work so hotels and homestays can run a reliable PMS without monthly fees.
+StayCore is **free and open source**, built with a lot of time and hard work so hotels and homestays can run a reliable PMS without monthly fees.
 
-All features remain **100% free**. If STAYCORE saves you time or helps your business, a voluntary donation is deeply appreciated to support ongoing maintenance, bug fixes, and new features!
+All features remain **100% free**. If StayCore saves you time or helps your business, a voluntary donation is deeply appreciated to support ongoing maintenance, bug fixes, and new features!
 
 ### Malaysia — Touch 'n Go eWallet / DuitNow QR
 - **Recipient Name:** `IDWON BIN SIBIN` *(please verify recipient name before transferring)*
 - Scan with any Malaysian banking app or eWallet supporting DuitNow QR:
 
-<img src="assets/donate_duitnow_qr.jpg" alt="STAYCORE Official DuitNow QR — IDWON BIN SIBIN" width="260" />
+<img src="assets/donate_duitnow_qr.jpg" alt="StayCore Official DuitNow QR — IDWON BIN SIBIN" width="260" />
 
 ### International — GitHub Sponsors
-- **GitHub Repository:** https://github.com/khightfox/STAYCORE
+- **GitHub Repository:** https://github.com/khightfox/StayCore
 - **GitHub Sponsors:** https://github.com/sponsors/khightfox *(available once enabled on GitHub)*
 
-More details in [DONATE.md](DONATE.md). You can also support STAYCORE for free by sharing it with other property owners, reporting bugs, or contributing via [CONTRIBUTING.md](CONTRIBUTING.md).
+More details in [DONATE.md](DONATE.md). You can also support StayCore for free by sharing it with other property owners, reporting bugs, or contributing via [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Contributing & Security
 
-- Offline software updates check via **Help → About STAYCORE → Check for Updates** (manual only, never runs automatically)
+- Offline software updates check via **Help → About StayCore → Check for Updates** (manual only, never runs automatically)
 - Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md).
 - To report a security issue privately, see [SECURITY.md](SECURITY.md).
 - Full project history: [CHANGELOG.md](CHANGELOG.md).
@@ -115,4 +115,4 @@ More details in [DONATE.md](DONATE.md). You can also support STAYCORE for free b
 ## License
 
 Released under the open-source **[MIT License](LICENSE)**.  
-Copyright (c) 2026 STAYCORE Contributors.
+Copyright (c) 2026 StayCore Contributors.
