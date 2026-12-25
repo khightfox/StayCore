@@ -11,6 +11,24 @@
 
 ---
 
+## Screenshots
+
+*(Displayed with fictional demo hotel data.)*
+
+| Dashboard | Reservation Calendar |
+| :---: | :---: |
+| <img src="assets/screenshots/01-dashboard.png" alt="StayCore Dashboard" width="100%" /> | <img src="assets/screenshots/02-calendar.png" alt="StayCore Reservation Calendar" width="100%" /> |
+
+| Room Management | Billing & Payment |
+| :---: | :---: |
+| <img src="assets/screenshots/03-rooms.png" alt="StayCore Room Management" width="100%" /> | <img src="assets/screenshots/04-billing.png" alt="StayCore Billing & Payment" width="100%" /> |
+
+| Reports Center | About StayCore & Software Updates |
+| :---: | :---: |
+| <img src="assets/screenshots/05-reports.png" alt="StayCore Reports Center" width="100%" /> | <img src="assets/screenshots/06-about-updates.png" alt="StayCore About & GitHub Updates" width="100%" /> |
+
+---
+
 ## Key Features
 
 - **Executive Dashboard** — Live room occupancy donut, 7-day occupancy trend, today's arrivals/departures, revenue overview, room floor status tiles, recent activities, and quick actions.
