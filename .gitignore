@@ -1,0 +1,78 @@
+# Build & toolchain outputs
+/target/
+/src-tauri/target/
+/dist/
+/dist-installer/
+/node_modules/
+*.tsbuildinfo
+
+# Internal prompts & planning scratch files (NEVER publish)
+STAYCORE_MASTER_PROMPT.md
+*_PROMPT.md
+*_prompt.md
+prompt*.md
+docs/IMPLEMENTATION_PLAN.md
+docs/REQUIREMENTS_REVIEW.md
+
+# Legacy unused web/Tauri prototype files (app is Pure Rust staycore-ui)
+/src/
+/src-tauri/
+/index.html
+/package.json
+/package-lock.json
+/tsconfig.json
+/vite.config.ts
+/eslint.config.js
+
+# Tauri & bundler artifacts
+/src-tauri/gen/schemas/
+*.msi
+*.exe
+*.nsis
+*.AppImage
+*.dmg
+
+# Local databases & SQLite sidecars (NEVER commit user data)
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Encrypted backups & sensitive guest documents
+*.scbak
+*.scbak.tmp
+*.scdoc
+*.dpapi
+/Backup/
+/Backups/
+/Database/
+/Attachments/
+/Documents/
+
+# Text logs & archives
+*.log
+*.log.zst
+/Logs/
+
+# Local config, secrets, signing keys & environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.jks
+local_prefs.json
+app_paths.json
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo

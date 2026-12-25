@@ -1,0 +1,24 @@
+[package]
+name = "staycore-ui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "STAYCORE Pure-Rust Desktop UI (Dioxus 0.7 + rust-ui.com / shadcn-style components)"
+
+[[bin]]
+name = "staycore-ui"
+path = "src/main.rs"
+
+[dependencies]
+chrono = { workspace = true }
+dioxus = { version = "0.7.10", default-features = false, features = ["desktop", "document", "macro", "html", "signals", "hooks", "launch"] }
+dioxus-desktop = { version = "0.7.10", default-features = false, features = ["tokio_runtime", "transparent"] }
+staycore-app = { path = "../staycore-app" }
+staycore-backup = { path = "../staycore-backup" }
+staycore-config = { path = "../staycore-config" }
+staycore-logging = { path = "../staycore-logging" }
+staycore-report = { path = "../staycore-report" }
+tokio = { version = "1.55.0", default-features = false, features = ["sync"] }
+
+[lints]
+workspace = true
