@@ -56,24 +56,10 @@
 - **Visual Studio Build Tools 2022** (*Desktop development with C++* + Windows SDK)
 - **Inno Setup 6** *(optional — only needed to build the Windows installer `.exe`)*
 
-### Run Tests & Build Release Binary
+### Run Tests & Build from Source
 ```powershell
 cargo test --workspace
 cargo build --release -p staycore-ui
-```
-
-The release executable will be created at:
-```text
-target\release\staycore-ui.exe
-```
-
-### Build Windows Installer (`.exe`)
-```powershell
-& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer\STAYCORE.iss
-```
-Installer output:
-```text
-dist-installer\StayCore-Setup-v1.0.0.exe
 ```
 
 ---
