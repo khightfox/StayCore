@@ -2,6 +2,23 @@
 
 Semua perubahan ketara pada projek StayCore akan direkodkan dalam fail ini.
 
+## [1.0.6] — 2026-12-31
+
+### Licensing & Branding
+- **Official Freeware License (All Rights Reserved):** Transitioned StayCore from MIT Open Source to the official **StayCore Freeware End-User License Agreement (All Rights Reserved)** across the application (**About StayCore**), Windows installer, and documentation — 100% free to download and use for hotels, resorts, homestays, and guesthouses with every feature unlocked.
+- **Refined Compact Login Window & Royal Blue Wordmark:** Replaced the full-screen startup Login view and blue banner box with a sleek, compact, centered Windows frame featuring a clean **Royal Blue `StayCore`** wordmark + **`Hotel & Guest Management System`** subtitle (no outer box-in-box border) that automatically expands to full screen upon entering the Dashboard.
+- **Cleaner Window Title & About Dialog:** Simplified the Windows title bar to **`StayCore`** and removed the manual GitHub repository source editor row from **Help → About StayCore**.
+
+### Master Brain Button Audit & Functional Fixes (513 / 513 Buttons Verified)
+- **Automated Master Brain Verification Suite:** Audited all 513 `<button>` elements and 35 `<form>` elements across all 9 UI modules (`0` dead buttons, `0` accidental form-submit traps) and added permanent automated Master Brain regression tests.
+- **Removed 200-Record Scale Limits:** Eliminated 200-row caps in **Invoice Preview / Print**, 3 Financial Reports (**Revenue & Invoices**, **Expenses**, **Unpaid Balances**), and **Calendar / Check-Out / Invoice / Refund** modals; sorted **Activity & Logs ("All Categories")** chronologically descending before truncation.
+- **Multi-Property & Workflow Fixes:** Fixed multi-property room/room-type loading in **New Reservation** and **Add Room**, fixed **Monthly Closing Statement History → Save PDF** targeting the opened historical month, protected `Edit Room` nightly override from overwriting Room Type rates, added **Cancel Booking** confirmation in Calendar & **Delete Voucher** confirmation, enforced EOD lock on deleting additional invoices, prevented housekeeping `Mark Ready` from overwriting `occupied` rooms, preserved `id_doc_type` updates on guest edits, fixed **Reports → Data Table → Print Now** hidden iframe rendering, and elevated global error/status toasts (`z-index: 3000`) above all modal backdrops.
+
+### Production Stability, Zero-Freeze & Security Hardening (Stability Audit Grade A)
+- **Zero-Freeze Desktop Performance:** Eliminated synchronous UI-thread PowerShell DPAPI calls in **Login** and **Support Signer**, moved **Backup & Restore** storage scans off the render loop, moved all 8 **Save PDF** buttons to background threads with a **30-second headless Chromium watchdog timeout**, and hardened all 5 native Windows file/folder pickers with UTF-8 output and `TopMost` parent windows.
+- **Atomic Database Restore & New-PC Backup Portability:** Hardened `replace_from_snapshot` with `PRAGMA wal_checkpoint(TRUNCATE)`, `fsync`, two-phase atomic rename with rollback, schema downgrade guard, and `PRAGMA temp_store = FILE` during `VACUUM`. Packaged `guest_index.key` inside encrypted `.scbak` archives so guest ID numbers remain readable after restoring onto a brand-new PC.
+- **Hardened RBAC, Sessions, WebView & Updater:** Strengthened RBAC/property-scope/EOD isolation on guest force-delete, booking cancel, voucher editing, dashboard KPIs, global search, and room rescheduling; revoked active sessions on every password reset path; added `"sandbox": "allow-same-origin allow-modals"` to all 8 print preview iframes; fixed Windows UAC elevation (Error 740) when launching downloaded updates; and enabled `overflow-checks = true` + `lto = "thin"` in release builds (`0 unsafe`, `0 .unwrap()/panic!()`, `0 Clippy errors`, `43 / 43 tests passed`).
+
 ## [1.0.5] — 2026-12-31
 
 ### Added & Improved
