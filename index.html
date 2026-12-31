@@ -443,32 +443,32 @@
         <a href="#whats-new">What's New</a>
         <a href="#support">Donate</a>
       </nav>
-      <a class="btn btn-primary" href="https://github.com/khightfox/StayCore/releases/latest/download/StayCore-Setup-v1.0.6.exe">
-        Download v1.0.6
+      <a class="btn btn-primary" href="https://github.com/khightfox/StayCore/releases/latest/download/StayCore-Setup-v1.0.7.exe">
+        Download v1.0.7
       </a>
     </div>
   </header>
 
   <section id="top" class="hero">
     <div class="hero-inner">
-      <div class="pill"><span class="pill-dot"></span> Latest Release: StayCore v1.0.6 (Freeware) · Windows 10 &amp; 11 (64-bit)</div>
+      <div class="pill"><span class="pill-dot"></span> Latest Release: StayCore v1.0.7 (Freeware) · Windows 10 &amp; 11 (64-bit)</div>
       <h1>StayCore — Hotel &amp; Guest Management System</h1>
       <p class="hero-desc">
         Complete Windows desktop property management software for hotels, resorts, homestays, guesthouses, and motels.
         Manage reservations, guests, rooms, vouchers, billing, PDF reports, and encrypted backups — <strong>100% locally with zero monthly fees.</strong>
       </p>
       <div class="hero-cta">
-        <a class="btn btn-primary btn-lg" href="https://github.com/khightfox/StayCore/releases/latest/download/StayCore-Setup-v1.0.6.exe">
-          ⬇ Download StayCore v1.0.6 for Windows (.exe)
+        <a class="btn btn-primary btn-lg" href="https://github.com/khightfox/StayCore/releases/latest/download/StayCore-Setup-v1.0.7.exe">
+          ⬇ Download StayCore v1.0.7 for Windows (.exe)
         </a>
         <a class="btn btn-outline btn-lg" href="#screenshots">
           View Screenshots
         </a>
       </div>
       <div class="download-meta">
-        <span><strong>File:</strong> <span class="mono">StayCore-Setup-v1.0.6.exe</span> (7.16 MB)</span>
+        <span><strong>File:</strong> <span class="mono">StayCore-Setup-v1.0.7.exe</span> (7.16 MB)</span>
         <span>·</span>
-        <span><strong>SHA-256:</strong> <span id="sha-short" class="mono">B73726B6...283FD</span></span>
+        <span><strong>SHA-256:</strong> <span id="sha-short" class="mono">B37B192E...84B7A</span></span>
         <button class="sha-btn" type="button" onclick="copySha()">Copy SHA-256</button>
       </div>
       <div class="trust-strip">
@@ -558,14 +558,14 @@
   <section id="whats-new" class="section" style="padding-top:10px;">
     <div class="changelog-box">
       <div class="section-kicker">Release Highlights</div>
-      <h2 class="section-title" style="font-size:23px; margin-bottom:4px;">What's New in StayCore v1.0.6</h2>
+      <h2 class="section-title" style="font-size:23px; margin-bottom:4px;">What's New in StayCore v1.0.7</h2>
       <p style="margin:0; font-size:13.5px; color:var(--muted);">Released December 31, 2026 · Official Freeware · Existing users can update via <strong>Help → About StayCore → Check for Updates</strong>.</p>
       <ul class="cl-list">
+        <li><strong>Dashboard Fresh-Install Fix:</strong> Fixed an issue where the Executive Dashboard could stay on <em>"Loading dashboard..."</em> on a fresh installation or in All Properties view, and added automatic retry + Reload Dashboard safeguard.</li>
         <li><strong>Official Freeware License (All Rights Reserved):</strong> StayCore is officially licensed as <strong>Freeware</strong> — 100% free to download and use for hotels, resorts, homestays, and guesthouses with every feature unlocked.</li>
         <li><strong>Sleek Compact Login Window &amp; Clean Title Bar:</strong> Opens directly in a clean centered login window with a crisp <strong>Royal Blue StayCore</strong> header (no double borders) and simple <strong>StayCore</strong> window title, then maximizes automatically once you enter the Dashboard.</li>
         <li><strong>Full-System Master Brain Button &amp; Scale Audit (513 / 513 Buttons Verified):</strong> Removed 200-record limits across Invoice Preview, Financial Reports, and Calendar/Checkout/Invoice/Refund modals; fixed multi-property booking &amp; room modals, Monthly Closing Statement History PDF export, floating modal error toasts, and Reports Data Table printing.</li>
-        <li><strong>Zero-Freeze Performance &amp; Stability Hardening (Grade A):</strong> Moved DPAPI credential checks, storage scans, and all PDF exports off the UI thread (with 30s renderer timeout), hardened all Windows file pickers (UTF-8 + TopMost), and enabled integer overflow protection in release builds.</li>
-        <li><strong>Atomic Database Restore, New-PC Backup Portability &amp; Security:</strong> Upgraded live restore to two-phase atomic swap with rollback, packaged encrypted guest key inside <code>.scbak</code> for seamless new-PC restores, strengthened RBAC/EOD/session revocation guards, sandboxed print preview iframes, and fixed Windows UAC update installer launch.</li>
+        <li><strong>Zero-Freeze Performance, Atomic Restore &amp; Security Hardening:</strong> Offloaded DPAPI, storage scans, and all PDF exports (30s timeout) off the UI thread; upgraded live restore to two-phase atomic swap with new-PC guest key portability; strengthened RBAC/EOD/session guards and fixed Windows UAC update launch.</li>
       </ul>
     </div>
   </section>
@@ -609,7 +609,7 @@
   </div>
 
   <script>
-    const FULL_SHA = "B73726B61779DEBBE0F43AC3D7BBA3158EB0E69FBAE2613B4E6E8EC9D1D283FD";
+    const FULL_SHA = "B37B192E2E63F32443D8E27E16193ECD0057057DF739AEB135A519B40C984B7A";
     function copySha() {
       if (navigator.clipboard) {
         navigator.clipboard.writeText(FULL_SHA).then(function () {
