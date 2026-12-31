@@ -2,6 +2,13 @@
 
 Semua perubahan ketara pada projek StayCore akan direkodkan dalam fail ini.
 
+## [1.0.7] — 2026-12-31
+
+### Fixed
+- **Dashboard Stuck on `"Loading dashboard..."` (Fresh Install / All Properties View):** Fixed a SQL parameter count mismatch in `dashboard_summary` when viewing **All Properties** (`property_id = None`), which caused the Executive Dashboard to stay on `"Loading dashboard..."` after fresh installation or login.
+- **Dashboard Error Visibility & Auto-Recovery:** Post-login verification now surfaces dashboard load errors clearly instead of silently continuing with empty state, and **Dashboard** includes automatic retry plus a **Reload Dashboard** fallback button.
+- **Automated Regression Guard:** Added fresh-install (`0 properties`) and populated `dashboard_summary(None)` checks directly into the automated **Master Brain** test suite.
+
 ## [1.0.6] — 2026-12-31
 
 ### Licensing & Branding
