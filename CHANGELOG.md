@@ -1,55 +1,107 @@
 # Changelog
 
-All notable changes and releases of **StayCore — Hotel & Guest Management System** are documented here.
+Semua perubahan ketara pada projek StayCore akan direkodkan dalam fail ini.
+
+## [1.0.5] — 2026-12-31
+
+### Added & Improved
+- **Delete Additional Invoice (Original Invoice Protected):** Added safe **Delete** actions for additional / duplicate unpaid invoices inside **Existing Invoice(s)**, **Reservation Details**, and **Billing & Payment** (with confirmation dialog, automatic voucher reversal, and `invoice.delete` audit logging). The **Original** invoice for each reservation is clearly badged (`Original`) and strictly protected as **edit-only** (both in the UI and backend), and invoices with recorded payments cannot be deleted.
+- **Searchable Nationality Picker (195+ Countries):** Replaced the plain nationality code field in **Guest Registration & Profile** with an instant searchable dropdown covering 195+ nationalities (searchable by country name, nationality, or ISO code, with clean friendly display).
+- **Room Rate Consistency Lock:** In **New Reservation**, **Rate / Night** is now automatically read-only whenever a room's rate is already configured in **Room Management** (enforced in both UI and backend) so booking rates stay consistent with official room pricing.
+- **Cleaner Print Layout (Invoices, Receipts, Reports & Voucher Cards):**
+  - Removed browser print headers and footers (`date/time`, `Dioxus app`, URL) across all print templates via `@page { margin: 0; }` with proper print body margins and `document.title = 'StayCore'`.
+  - Fixed spacing and alignment in the printed invoice totals summary (`TOTAL`, `TOTAL PAID`, `BALANCE DUE`) and kept voucher discount amounts cleanly on a single line.
+  - Updated print footer wording to match the unified **StayCore** brand identity.
+- **Tidied Interface & Clearer Labels:** Removed the bottom-left sidebar status box (`System : Ready / Storage : Local`) for a cleaner sidebar, improved **Add Floor** form labels (`Floor Number` & `Floor Name`) to plain everyday language, and highlighted selected **Refund Reason** quick-select chips.
+
+### Fixed
+- **Refund & Preset Chip Form Validation:** Fixed an issue where clicking a quick-select preset chip (such as `Booking Cancelled` in **Issue Refund**) after an empty submit left the previous validation error (`Please enter Reason.`) stuck on the input field — stale custom validation messages now reset automatically before any form button click or `Enter` submit across the entire app.
 
 ## [1.0.4] — 2026-12-31
 
 ### Added & Improved
-- **New Brand Identity (`StayCore — Hotel & Guest Management System`):** Updated branding consistently across the window title, Login screen, Initial Setup, sidebar header, status card (`Storage : Local`), About dialog, installer, and documentation.
+- **New Brand Identity (`StayCore — Hotel & Guest Management System`):** Updated application branding consistently across the window title, Login screen, Initial Setup, sidebar header, status card (`Storage : Local`), About dialog, installer, and documentation — removing redundant "Offline" identity tags for a cleaner, more professional hotel PMS identity.
 - **Complete Vouchers System (System-Wide Integration):**
   - Added a dedicated **Vouchers** menu (Left Sidebar, Icon Ribbon, **Operations → Vouchers**, and Dashboard quick action with live active voucher count).
-  - Supports **Percentage Discount (%)** (with optional Max Discount Cap), **Fixed Amount / Gift Vouchers**, and **Complimentary Free Night(s)**, plus validity dates, usage & per-guest limits, minimum spend, minimum nights, property scope, room type restrictions, and exclusive guest assignment.
-  - Added **Bulk Generate (1–100 Unique Codes)** for events and corporate gifts, **Quick Voucher Verification**, **Redemption History** (with clickable jump to linked invoices), and **Printable Official Hotel Voucher Cards** (**A5 / A4 / Letter / Thermal 80mm & 58mm**) with **Print Now** & **Save PDF**.
-  - Integrated seamlessly into **New Reservation**, **Create Invoice from Reservation** (automatic carry-over without double-counting), **Billing & Payment / Folio**, **Reservation Details**, **Reports Center** (new 8th **Vouchers & Discounts** report with PDF/CSV/Excel export), **Global Search**, **Activity Logs**, and `.scbak` backups.
-  - Automatic usage reversal: cancelling a reservation, voiding an invoice, or removing a voucher discount line automatically reverses the redemption and restores remaining usage.
+  - Supports **Percentage Discount (%)** (with optional Max Discount Cap), **Fixed Amount / Gift Vouchers**, and **Complimentary Free Night(s)**, plus validity dates, total & per-guest usage limits, minimum spend, minimum nights, property scope, room type restrictions, and exclusive guest assignment.
+  - Added **Bulk Generate (1–100 Unique Codes)** for events and corporate gifts, **Quick Voucher Verification** for front desk, **Redemption History** (with clickable jump to linked invoices), and **Printable Official Hotel Voucher Cards** (**A5 / A4 / Letter / Thermal 80mm & 58mm**) with **Print Now** and **Save PDF**.
+  - Integrated seamlessly into **New Reservation** (live validation & net estimated total), **Create Invoice from Reservation** (automatic carry-over without double-counting), **Billing & Payment / Folio** (direct **Voucher** redemption + automatic `Paid` status on 100% voucher coverage), **Reservation Details**, **Reports Center** (new 8th **Vouchers & Discounts** report with PDF/CSV/Excel export), **Global Search**, **Activity Logs**, and `.scbak` backups.
+  - Automatic usage reversal: cancelling a reservation, voiding an invoice, or removing a voucher discount line automatically reverses the redemption and restores remaining usage (including single-use vouchers back to `Active`).
 - **Auto-Calculated Monthly Closing & End-of-Day Closing:**
-  - Added **Monthly Closing (Auto-Calc)** inside **Expenses & Closing** (and **Reports → Monthly Closing**) with automatic calculations for bookings, invoiced revenue, discounts, tax/SST, collections by payment method, refunds, operational expenses by category, and net cash surplus, plus printable/PDF **Monthly Closing Statement**, month lock protection, and Admin **Reopen Month** with mandatory audit reason.
+  - Added **Monthly Closing (Auto-Calc)** inside **Expenses & Closing** (and **Reports → Monthly Closing (Auto-Calc)**) that automatically calculates bookings, invoiced revenue, discounts, tax/SST, collections by payment method, refunds, operational expenses by category, and net cash surplus, with printable/PDF **Monthly Closing Statement**, month lock protection, closed-months history, and Admin **Reopen Month** with mandatory audit reason.
   - Upgraded **End-of-Day Closing** with automatic expected cash preview, **End-of-Day Closing History**, and Admin **Reopen Date** with mandatory audit reason.
-- **Clickable Reservation Details Modal:** Click any **Guest Name** or **Reservation No.** in **Reservation List** to view full guest details, stay dates, check-in/out & key card info, applied voucher badge, nightly rate breakdown, linked invoices (with direct jump to Billing), and quick actions.
-- **Cleaner Navigation & Human-Friendly Validation:** Grouped **User Management**, **Activity Logs**, and **Backup & Restore** under collapsible **Administration**, set all sidebar tree groups collapsed by default on launch, and replaced technical browser tooltips with natural hospitality messages across all forms.
+- **Clickable Reservation Details Modal:** Clicking any **Guest Name** or **Reservation No.** in **Reservation List** now opens a full **Reservation Details** dialog showing guest profile details, stay dates, check-in/out & key card info, applied voucher badge, nightly frozen rate breakdown, linked invoices (with direct jump to Billing), and contextual stay actions.
+- **Cleaner Sidebar Grouping & Natural Validation Messages:**
+  - Grouped **User Management**, **Activity Logs**, and **Backup & Restore** under a collapsible **Administration** section, and set all sidebar tree groups collapsed by default on launch.
+  - Replaced technical browser validation tooltips with clear, human-friendly hospitality messages across all forms.
 
 ### Fixed
-- **Issuing Invoices & Payments After End-of-Day Closing (Night Audit Rollover):** New invoices, payments, and refunds created after today's End-of-Day Closing now automatically roll forward to the next open business date so late-night guests immediately receive invoices and receipts without altering already-closed day totals.
+- **Issuing Invoices & Payments After End-of-Day Closing (Night Audit Rollover):** Resolved the error blocking new invoices, payments, and refunds after today's End-of-Day Closing was completed — StayCore now automatically rolls new transactions forward to the next open business date (standard hotel Night Audit behavior) so late-night guests immediately receive invoices and receipts without altering already-closed day totals.
 
 ## [1.0.3] — 2026-12-30
 
 ### Added & Improved
-- **Searchable Guest Picker & Inline Quick Add Guest** in **New Reservation** (search by name, phone, IC last 4 digits, guest code, company, or vehicle plate + instant `+ Quick Add Guest`).
-- **Collapsible Guest Profile Modal** with 4 accordion sections, live summaries, and preference chips.
-- **Exit Without Backup Option** on the **Exit StayCore?** confirmation dialog.
-- **Long-Term 10-Year Data Scalability:** Multi-year period filters, search, and pagination (`25 / 50 / 100 per page`) across **Guests**, **Reservations**, **Invoices**, **Payments**, and **Expenses**, plus multi-year Calendar range loading.
-- **Guest Soft Archive & Restore** with checked-in protection.
-- **Long-Term Storage Maintenance:** Live storage overview, yearly breakdown, **Optimize & Compact Storage**, **Year-End Archive**, and optional PDPA old ID scan cleanup.
+- **Searchable Guest Picker & Inline Quick Add Guest:** Replaced the plain guest dropdown in **New Reservation** with an instant live search picker supporting **name, phone (with or without dashes), last 4 digits of IC/Passport, guest code (`GST-...`), company, and vehicle plate**, showing recent guests first, supporting `Enter`/`Esc` keyboard shortcuts, and including an inline **`+ Quick Add Guest`** card to register walk-in guests directly inside the booking modal.
+- **Collapsible Guest Profile Modal:** Reorganized **Add / Edit Guest Profile** into 4 smooth collapsible accordion sections (**Personal Details** open by default; **Contact & Company**, **Address**, and **Identity, Emergency & Preferences** collapsed with live filled-field previews), plus guest code badge, **Expand All / Collapse All**, and toggleable preference chips.
+- **Exit Without Backup Option:** Added an **Exit Without Backup** choice alongside **Cancel (Stay Open)** and recommended **Backup & Exit** on the **Exit StayCore?** confirmation dialog.
+- **Long-Term 10-Year Data Scalability (Multi-Year Filters & Pagination):** Upgraded **Guest Management**, **Reservation List**, **Invoices**, **Payments / Payment Transactions**, and **Expenses** to query local storage directly with **Period / Year filters** (`All Years`, `Active / Last 90 Days`, and dynamic historical years), live search, configurable page sizes (`25 / 50 / 100 per page`), and full pagination — eliminating legacy 200-record display limits and keeping refreshes fast even across 10 years of hotel operations (`400` to `50,000+` guests).
+- **Multi-Year Calendar Range Loading:** Reservation Calendar now loads bookings cleanly for any viewed past or future year while keeping workspace refreshes lightweight.
+- **Guest Soft Archive & Restore:** Added **Active Guests** / **Archived Guests** views with one-click **Archive** and **Restore** controls in **Guest Management** so inactive guests stay out of daily front-desk searches while preserving 100% of their historical reservations, invoices, and payment receipts (with automatic protection against archiving checked-in guests).
+- **Long-Term Storage Maintenance, Year-End Archive & PDPA Scan Cleanup:** Added a dedicated maintenance panel inside **Backup & Restore** featuring live storage size overview, yearly record breakdown, one-click **Optimize & Compact Storage**, labeled **Year-End Archive (`STAYCORE_YEAREND_YYYY_*.scbak`)** for 7-year accounting/LHDN retention, and optional admin-confirmed **Old Guest ID / Passport Scan Cleanup (PDPA)** that removes old stored scan attachments without touching guest profiles, stays, invoices, or receipts.
 
 ### Fixed
-- Resolved guest profile updates in directories exceeding 200 guests and per-invoice historical payment lookups.
+- **Guest Profile Updates Past 200 Guests:** Fixed `update_guest` and `create_guest_full` to resolve guests directly by ID instead of scanning a 200-row slice, ensuring editing guests in large hotel directories never fails.
+- **Historical Invoice Payment History:** Billing invoice payment history now loads directly per invoice rather than relying on a capped recent-payments window.
 
 ## [1.0.2] — 2026-12-28
 
 ### Added & Improved
-- **Full Encrypted Backup Restore (`.scbak`)** on both Initial Setup and Backup & Restore, bundling logos and attachments.
-- **Encrypted Support Password Recovery**, **Save One-Time Recovery Codes to Text**, and **User Management** password reset & status controls.
-- **Delete Guest** with linked-record confirmation, **Automatic Invoice Removal on Booking Cancel**, and **Maintenance Completion** with automatic room recovery.
-- **Calendar Invoice Flow & Sticky Notifications.**
+- **Full Encrypted Backup Restore (`.scbak`):** Added real end-to-end **Restore from Backup (`.scbak`)** on both the **Initial Setup** screen (for moving to a new computer or after reinstalling Windows) and the **Backup & Restore** screen (with automatic `PreRestore` safety snapshot, atomic database replacement, schema migration support, logo/attachment restoration, and automatic sign-out).
+- **Backup Logos & Attachments:** Encrypted `.scbak` backups now automatically bundle property logos, room images, and encrypted guest documents alongside the database snapshot.
+- **Transparent Offline Support Password Recovery (Ed25519 + X25519 Sealed-Box):** Added optional public-key challenge-response password recovery for owners who forget both password and all 6 recovery codes — generates encrypted `.screq` request files (hiding raw request codes on screen and in files), supports single-use PC-bound 24-hour reset tokens, and includes an owner-controlled On/Off switch in **System Settings**.
+- **Save One-Time Recovery Codes to Text & Regenerate Codes:** Added **Save Codes to Text (`.txt`)** on the One-Time Recovery Codes screen plus **Generate 6 New Recovery Codes** (with password confirmation) inside **User Management**.
+- **User Management Password & Status Controls:** Added administrator **Reset Password** modal and **Activate / Deactivate** controls for staff accounts (with self-deactivation protection).
+- **Delete Guest:** Added safe **Delete Guest** in both the **Edit Guest Profile** modal (upgraded with fixed header/footer) and the **Guest Management** table, showing linked record counts, requiring confirmation when linked records exist, and releasing any occupied room back to `Available`.
+- **Automatic Invoice Removal on Booking Cancel:** Cancelling a reservation now automatically removes its linked invoices cleanly in one transaction, with clear warnings and audit log entries, and blocks creating invoices for cancelled bookings.
+- **Maintenance Completion & Room Recovery:** Added **Start Work**, **Mark Completed**, **Cancel**, and **Reopen** actions plus status filter tabs in **Maintenance**; completing or cancelling the last active ticket automatically restores `Maintenance` / `Out of Service` rooms back to `Available`.
+- **Calendar Invoice Flow & Sticky Notifications:** Clicking **Create Invoice** / **Open Invoice** in the Calendar booking modal now opens **Billing & Payment** directly on that invoice, shows existing invoice status inside the modal, and displays notifications in a fixed dismissible banner below the tab strip so alerts are never scrolled out of view.
 
 ### Fixed
-- Eliminated brief startup console flash on Windows, fixed maintenance priority constraint handling, improved unique guest code generation, and fixed default staff role selection.
+- **Startup Console Flash Removed:** Eliminated the brief (~1s) command prompt flash on startup on Windows by applying `CREATE_NO_WINDOW` to the OS version check.
+- **Maintenance Priority Constraint Error:** Fixed `Priority` dropdown values (`Low`, `Normal`, `High`, `Critical`) and added backend normalization so submitting maintenance tickets no longer triggers a database constraint error.
+- **Unique Guest Code Generation:** Switched `GST-XXXXXXXX` guest code generation to OS CSPRNG random bytes to prevent collisions when creating multiple guests rapidly.
+- **Default Staff Role Selection:** Fixed default role selection in **User Management** (`receptionist`) so creating a staff user without changing the dropdown works smoothly.
 
 ## [1.0.1] — 2026-12-27
 
 ### Added & Improved
-- Native UI animations, 6-stage post-login reliability check & preloader, safe exit with automatic safety backup, Delete Property modal, non-blocking report exports, Payments guest column & details modal, Cancel Check-in, and maximized window startup.
+- **UI Animation System:** Added native offline CSS animations (`animations.css`, `transitions.css`, `components.css`) with full `prefers-reduced-motion` accessibility support and viewport-safe modal rendering.
+- **Post-Login Reliability Check & Workspace Preloader:** Added a 6-stage verification & preload screen after Sign In (data integrity, storage readiness, properties/rooms, guests/reservations, billing/operations, dashboard/backups) with an **Enter StayCore** confirmation button.
+- **Safe Exit & Automatic Backup:** Added an **Exit StayCore?** confirmation alert when clicking window `X`, `Alt+F4`, or **File → Exit StayCore**, followed by an animated 4-stage automatic local safety backup & checksum verification before closing.
+- **Delete Property & Tidied Modal:** Added safe **Delete Property** with linked-record impact counts and confirmation, plus fixed header/footer layout and aligned action buttons in **Edit Property Profile & Letterhead**.
+- **Report Loading & Non-Blocking Exports:** Added skeleton + spinner loading animations when generating reports and non-blocking background export progress for PDF, CSV, and Excel (`.xlsx`).
+- **Payments Guest Name & Payment Details:** Added **Guest Name** and **Invoice** columns to **Payments / Payment Transactions** and a clickable **Payment Details** modal with receipt preview, PDF export, and invoice jump.
+- **Cancel Check-in:** Added **Cancel Check-in** in Reservation Calendar, Front Desk, and Reservation List to safely revert accidental check-ins back to `Confirmed`.
+- **Maximized Startup:** Window now launches maximized by default for full hospitality dashboard visibility.
 
 ## [1.0.0] — 2026-12-25
 
-- Initial release of **StayCore** desktop hospitality management system featuring Dashboard, Reservation Calendar & List, Guest Management, Room Management, Rate & Tax Rules, Multi-Currency Billing & Payments, Official Invoices & Receipts (PDF/Thermal), Reports Center (PDF/Excel/CSV), Housekeeping, Maintenance, Inventory, Expenses & End-of-Day Closing, Encrypted Backups, User Roles, and Activity Logs.
+### Phase 0 — Perancangan & Spesifikasi
+- Menambah `docs/REQUIREMENTS_REVIEW.md`
+- Menambah `docs/ARCHITECTURE.md`
+- Menambah `docs/DATABASE.md`
+- Menambah `docs/SECURITY_THREAT_MODEL.md`
+- Menambah `docs/BACKUP_FORMAT.md`
+- Menambah `docs/IMPLEMENTATION_PLAN.md`
+
+### Phase 1 — Asas Repositori, Rangka Rust/Tauri & Frontend Foundation
+- Menambah `.gitignore`, `LICENSE` (MIT), `README.md`, `CONTRIBUTING.md`, `SECURITY.md`, dan `CHANGELOG.md`.
+- Menyediakan rangka Rust Modular Monolith workspace (`crates/*`) dan shell Tauri 2 (`src-tauri/`) dengan CSP ketat & capabilities minimum.
+- Membina asas frontend React + TypeScript + Vite dengan Light/Dark Mode, i18n (`en` default & `ms`), dan sistem `StatusBadge` (warna + ikon + label).
+
+### Phases 2–15 — Teras Backend, IPC, UI Operasi & Pengesahan
+- Melengkapkan `staycore-config`, `staycore-logging` (log teks `.log`, rotasi 10 MB, arkib, redaction), `staycore-domain` (integer minor units, FX `10^8`, Round Half Up, RBAC, occupancy), `staycore-security` (Argon2id, AES-256-GCM, HMAC-SHA256, Luhn PAN guard), `staycore-db` (skema SQLite penuh, trigger anti-overlap, snapshot `VACUUM INTO`), `staycore-backup` (format `.scbak` v1, Option B), `staycore-report` (CSV selamat, `.xlsx`, HTML preview), dan `staycore-app` (perkhidmatan operasi & kewangan).
+- Menyambungkan 46 perintah Tauri 2 IPC dalam `src-tauri/src/main.rs` bersama event lokal `staycore:data_changed`.
+- Membina UI desktop lengkap (Initial Setup + Recovery Codes, Login, Dashboard gabungan/per-property, Properties & Rooms, Guests, Calendar Room Timeline 14 hari & Front Desk, Billing/FX Payments, Housekeeping/Maintenance/Expenses/EOD, Print & Report Center, Backup `.scbak` Option B, Staff, Log Explorer & System Health).
+- Menambah `docs/BACKUP.md`, `docs/SECURITY.md`, dan `docs/USER_GUIDE.md`.
+- Pengesahan: `npm run typecheck`, `npm run lint --max-warnings 0`, `npm run build`, `cargo test --workspace` (**26 lulus, 0 gagal**), dan `cargo build -p staycore-desktop` berjaya.
