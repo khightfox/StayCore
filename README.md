@@ -6,10 +6,10 @@
 ![License](https://img.shields.io/badge/license-Freeware%20(All%20Rights%20Reserved)-1d4ed8.svg)
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D4.svg)
 ![Storage](https://img.shields.io/badge/storage-100%25%20Local-16a34a.svg)
-![Version](https://img.shields.io/badge/latest-v1.0.6-7c3aed.svg)
+![Version](https://img.shields.io/badge/latest-v1.0.7-7c3aed.svg)
 
 > 🌐 **Official Download Website:** **https://khightfox.github.io/StayCore/**  
-> ⬇️ **Direct Windows Installer:** **[Download StayCore-Setup-v1.0.6.exe](https://github.com/khightfox/StayCore/releases/latest/download/StayCore-Setup-v1.0.6.exe)**
+> ⬇️ **Direct Windows Installer:** **[Download StayCore-Setup-v1.0.7.exe](https://github.com/khightfox/StayCore/releases/latest/download/StayCore-Setup-v1.0.7.exe)**
 
 **StayCore** is a free standalone Windows desktop Property Management System built for **hotels, resorts, homestays, guesthouses, and motels**. Everything runs **100% locally** on your computer — **no cloud subscription, no mandatory email account, no telemetry, and no arbitrary room or user limits.**
 
@@ -53,7 +53,7 @@
 
 ## Installation (Windows)
 
-1. Download **`StayCore-Setup-v1.0.6.exe`** from the **[Official Download Page](https://khightfox.github.io/StayCore/)** or [GitHub Releases](https://github.com/khightfox/StayCore/releases/latest).
+1. Download **`StayCore-Setup-v1.0.7.exe`** from the **[Official Download Page](https://khightfox.github.io/StayCore/)** or [GitHub Releases](https://github.com/khightfox/StayCore/releases/latest).
 2. Run the installer and follow the setup wizard (choose install folder and optional Desktop shortcut).
 3. Launch **StayCore** from your Start Menu or Desktop icon.
 4. On first launch, create your local administrator account and **save the 6 one-time recovery codes offline**.
