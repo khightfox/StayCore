@@ -2,6 +2,19 @@
 
 Semua perubahan ketara pada projek StayCore akan direkodkan dalam fail ini.
 
+## [1.0.8] — 2027-01-01
+
+### Added & Improved
+- **Upgraded Post-Login System Checking & Diagnostics:**
+  - Deepened startup reliability verification with relational link consistency checks (`PRAGMA foreign_key_check`), real write-access probes on both the local StayCore data folder and default Backup folder, live session verification, guest search security key check, database size reporting, and core operational table checks.
+  - Eliminated silent error swallowing during workspace preloading — restricted staff roles display cleanly as *Scoped to your role*, while real database or storage errors surface honestly at the failing step with **Retry Checks** and **Back to Sign In**.
+  - Redesigned the post-login verification screen to match the sleek **Royal Blue `StayCore`** Login identity with live per-step summaries, completion timer, non-blocking **Warning (`!`)** notices (e.g., backup overdue reminder), a **Re-check** button, and snug compact window sizing (`508 × 444`) with zero wasted whitespace.
+- **Spacious Add / Edit Guest Profile Dialog & Nationality Picker:** Expanded the **Add / Edit Guest Profile** modal (`960px` wide, `76vh–92vh` tall) with generous padding and a wider, unclipped searchable **Nationality** dropdown (`340px` width, `270px` list height).
+- **Display Name in Bottom Status Bar:** Replaced the raw login username in the bottom-left status bar with the logged-in user's **Display Name** (e.g., `● Idwon Sibin (Administrator)`).
+
+### Fixed
+- **Calendar-Year Determinism in Multi-Year Archive Tests:** Anchored test invoice issue dates to `2026-12-28` so multi-year storage breakdown tests stay deterministic across calendar year rollovers (`2027+`).
+
 ## [1.0.7] — 2026-12-31
 
 ### Fixed
