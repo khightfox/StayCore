@@ -2,6 +2,11 @@
 
 Semua perubahan ketara pada projek StayCore akan direkodkan dalam fail ini.
 
+## [1.0.9] — 2027-01-01
+
+### Improved
+- **Cleaner In-App Update Panel:** Removed the **Open Release Page** button from **Help → About StayCore → Check for Updates** so users see a cleaner direct **Download Update** and **Install Now** flow.
+
 ## [1.0.8] — 2027-01-01
 
 ### Added & Improved
