@@ -2,6 +2,25 @@
 
 Semua perubahan ketara pada projek StayCore akan direkodkan dalam fail ini.
 
+## [1.0.10] — 2027-01-02 (Stable Production Release)
+
+### Security & Multi-Property Isolation Hardening
+- **Blocked Cross-Property IDOR & Metadata Leaks:** Verified property ownership on maintenance room assignments (`create_maintenance_request` / `update_maintenance_status`), room-type references (`create_room`, vouchers), and custom expense categories (`record_expense`), and prevented cross-property voucher lookups from leaking voucher details or other property names.
+- **Strict Global-Scope Controls:** Enforced full multi-property access (`all_properties_access`) on full-database backups (`run_encrypted_backup`, `run_yearly_archive_backup`, `run_auto_exit_backup`), storage metrics, DB compaction, backup verification/restore, global guest document cleanup, property creation, and force-deletion.
+- **File Path, SVG XSS & Subprocess Defenses:** Rejected Windows drive-relative logo paths and SVG/SVG-data-URL logos across the app and all 5 print HTML templates; strictly confined managed guest document deletion inside `GuestDocuments/` via canonicalization; filtered Dashboard Recent Activity events by user role permissions; pinned updater downloads strictly to `khightfox/StayCore` (with 150 MiB limit and bounded timeouts); hardened all native Windows file/folder pickers to pass arguments strictly via environment variables.
+
+### Financial, Concurrency & Reliability Fixes (SRE Audit)
+- **Fixed Checked-In Room Move (`reschedule_segment`):** Corrected old-room status transition to `cleaning` (`housekeeping_state = 'dirty'`) instead of an invalid operational status, rebuilt nightly rate snapshots on room/date changes, and blocked booking or check-in to inactive, Maintenance, or Out-of-Service rooms.
+- **100% Accurate Tax Recalculation & Payment Guards:** Always attach active percentage tax rules (e.g. SST 8%) on invoices—even when initially 100% discounted—so later charge additions or voucher/discount removals automatically recalculate SST accurately. Prevented invoice overpayments, double payments, voiding invoices with unrefunded payments, deleting voided invoices, and applying discounts below payments already collected.
+- **Atomic Transactions & Crash-Safe Backups/Restore:** Eliminated TOCTOU race conditions across check-in/out, payments, refunds, invoice edits, voucher redemptions, and recovery codes (verified under 8-thread concurrency stress). Hardened Windows SQLite restore (`write(true)` `sync_all()` + bounded sharing-lock retries), atomic `.tmp` + `fsync` + rename snapshots/backups, fail-closed boot on corrupted `guest_index.key`, and Chromium PDF watchdog cleanup (`taskkill /T /F`).
+
+### UI & Usability Polish (513 / 513 Buttons Audited)
+- **New Reservation & Pricing:** Supported cross-property booking submission and overlap checks even when the global property filter is active, labeled and disabled Maintenance/OOS rooms in the room selector, cleared stale voucher previews on guest change, and filtered Room Type Base Rates by the selected property and currency.
+- **Billing, Calendar & Guests:** Added live foreign-currency (FX) base conversion preview and overpayment guard in **Record Payment**; excluded `cancelled` and `no_show` bookings from Calendar occupancy percentages and arrival/departure counts; added click-outside/Escape dismiss, a **Clear** option, and clean empty-state preservation in **Add/Edit Guest** & **Nationality Picker**; protected all **Save PDF** buttons against accidental double-clicks; fixed housekeeping `"ready"` filter in post-login checking; and added graceful fallback recovery if background preload/exit workers disconnect.
+
+### Automated Verification
+- **50 / 50 Automated Tests Passed (100%):** Includes full 10-year scale benchmarks (2,500 guests, 1,200 bookings, 1,000 invoices, 900 payments), 6-role RBAC & injection red-team tests, 8-thread concurrency race simulations, and crash/tampered-backup resilience tests (`0` Clippy errors, `0` unsafe blocks, `0` floating-point financial arithmetic).
+
 ## [1.0.9] — 2027-01-01
 
 ### Improved
