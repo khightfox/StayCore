@@ -443,32 +443,32 @@
         <a href="#whats-new">What's New</a>
         <a href="#support">Donate</a>
       </nav>
-      <a class="btn btn-primary" href="https://github.com/khightfox/StayCore/releases/latest/download/StayCore-Setup-v1.0.9.exe">
-        Download v1.0.9
+      <a class="btn btn-primary" href="https://github.com/khightfox/StayCore/releases/latest/download/StayCore-Setup-v1.0.10.exe">
+        Download v1.0.10
       </a>
     </div>
   </header>
 
   <section id="top" class="hero">
     <div class="hero-inner">
-      <div class="pill"><span class="pill-dot"></span> Latest Release: StayCore v1.0.9 (Freeware) · Windows 10 &amp; 11 (64-bit)</div>
+      <div class="pill"><span class="pill-dot"></span> Latest Release: StayCore v1.0.10 (Stable Freeware) · Windows 10 &amp; 11 (64-bit)</div>
       <h1>StayCore — Hotel &amp; Guest Management System</h1>
       <p class="hero-desc">
         Complete Windows desktop property management software for hotels, resorts, homestays, guesthouses, and motels.
         Manage reservations, guests, rooms, vouchers, billing, PDF reports, and encrypted backups — <strong>100% locally with zero monthly fees.</strong>
       </p>
       <div class="hero-cta">
-        <a class="btn btn-primary btn-lg" href="https://github.com/khightfox/StayCore/releases/latest/download/StayCore-Setup-v1.0.9.exe">
-          ⬇ Download StayCore v1.0.9 for Windows (.exe)
+        <a class="btn btn-primary btn-lg" href="https://github.com/khightfox/StayCore/releases/latest/download/StayCore-Setup-v1.0.10.exe">
+          ⬇ Download StayCore v1.0.10 for Windows (.exe)
         </a>
         <a class="btn btn-outline btn-lg" href="#screenshots">
           View Screenshots
         </a>
       </div>
       <div class="download-meta">
-        <span><strong>File:</strong> <span class="mono">StayCore-Setup-v1.0.9.exe</span> (7.17 MB)</span>
+        <span><strong>File:</strong> <span class="mono">StayCore-Setup-v1.0.10.exe</span> (7.21 MB)</span>
         <span>·</span>
-        <span><strong>SHA-256:</strong> <span id="sha-short" class="mono">A9A60ECB...69EDD</span></span>
+        <span><strong>SHA-256:</strong> <span id="sha-short" class="mono">CB2345C6...4716D</span></span>
         <button class="sha-btn" type="button" onclick="copySha()">Copy SHA-256</button>
       </div>
       <div class="trust-strip">
@@ -558,13 +558,13 @@
   <section id="whats-new" class="section" style="padding-top:10px;">
     <div class="changelog-box">
       <div class="section-kicker">Release Highlights</div>
-      <h2 class="section-title" style="font-size:23px; margin-bottom:4px;">What's New in StayCore v1.0.9</h2>
-      <p style="margin:0; font-size:13.5px; color:var(--muted);">Released January 1, 2027 · Official Freeware · Existing users can update via <strong>Help → About StayCore → Check for Updates</strong>.</p>
+      <h2 class="section-title" style="font-size:23px; margin-bottom:4px;">What's New in StayCore v1.0.10</h2>
+      <p style="margin:0; font-size:13.5px; color:var(--muted);">Released January 2, 2027 · Official Stable Freeware · Existing users can update via <strong>Help → About StayCore → Check for Updates</strong>.</p>
       <ul class="cl-list">
-        <li><strong>Cleaner In-App Update Panel:</strong> Streamlined <strong>About StayCore → Check for Updates</strong> to focus directly on <strong>Download Update</strong> and <strong>Install Now</strong> without extra external page buttons.</li>
-        <li><strong>Upgraded Post-Login System Checking &amp; Diagnostics:</strong> Added relational consistency checks, real local data &amp; backup folder write-access probes, live session verification, real per-step status details &amp; completion timer, non-blocking backup advisories, a <strong>Re-check</strong> button, and a sleek compact checking window matching the Royal Blue Login screen.</li>
-        <li><strong>Spacious Add / Edit Guest Profile Dialog &amp; Nationality Picker:</strong> Expanded the Guest Profile modal (960px wide) with generous spacing and a wider, unclipped searchable Nationality dropdown (195+ nationalities).</li>
-        <li><strong>Display Name in Bottom Status Bar:</strong> Shows the logged-in user's full Display Name (e.g., <em>Idwon Sibin (Administrator)</em>) instead of raw login username.</li>
+        <li><strong>Full Pre-Release Stability, Security &amp; Concurrency Hardening:</strong> Passed 50/50 automated verification tests including 8-thread concurrency stress (double-booking, single-use vouchers, check-in/out, and simultaneous payments), 10-year scale benchmarks (2,500 guests / 1,200 bookings / 1,000 invoices), and full red-team multi-property RBAC checks.</li>
+        <li><strong>Financial, Tax &amp; Room Operations Reliability:</strong> Fixed checked-in guest room moves, ensured automatic percentage SST recalculation after post-invoice charge/discount/voucher edits, prevented invoice overpayments &amp; premature voids, and hardened crash-safe atomic backups &amp; Windows restores.</li>
+        <li><strong>Polished Front-Desk &amp; Billing UX (513 / 513 Buttons Audited):</strong> Live FX conversion &amp; overpayment alerts in <strong>Record Payment</strong>, Maintenance/Out-of-Service room indicators in <strong>New Reservation</strong>, click-outside/Escape dismiss &amp; Clear option in <strong>Nationality Picker</strong>, cleaner Calendar occupancy counts, and double-click protection on all <strong>Save PDF</strong> buttons.</li>
+        <li><strong>Strict Multi-Property &amp; Local File Hardening:</strong> Strengthened property-level isolation across maintenance, vouchers, expenses, backups, and activity feeds, plus strict path containment and pinned release update checks.</li>
       </ul>
     </div>
   </section>
@@ -608,7 +608,7 @@
   </div>
 
   <script>
-    const FULL_SHA = "A9A60ECBF3CE4D4A1245504A4E8C7489EA0C0DD489AEC6E05A5F25478AB69EDD";
+    const FULL_SHA = "CB2345C6A1F0E11F7F0AB1E67B9859476069DC81488416D4D5032817ED94716D";
     function copySha() {
       if (navigator.clipboard) {
         navigator.clipboard.writeText(FULL_SHA).then(function () {
